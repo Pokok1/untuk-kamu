@@ -1,0 +1,408 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Untuk Kamu ❤️</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #f5dfdc;
+  font-family: Georgia, serif;
+  display: flex;
+  justify-content: center;
+  color: #51343b;
+}
+
+.container {
+  width: 100%;
+  max-width: 450px;
+  min-height: 100vh;
+  padding: 20px;
+  background: #fff8f2;
+  text-align: center;
+}
+
+.card {
+  margin-top: 35px;
+  padding: 25px 18px;
+  background: #fffdf9;
+  border: 2px solid #e9c8bc;
+  border-radius: 15px;
+  box-shadow: 0 5px 15px #9b5b5b20;
+}
+
+.hidden {
+  display: none;
+}
+
+h1 {
+  color: #bd405d;
+  font-size: 30px;
+}
+
+h2 {
+  color: #bd405d;
+}
+
+p {
+  line-height: 1.6;
+}
+
+.emoji {
+  font-size: 75px;
+  margin: 15px;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  border-radius: 9px;
+  padding: 13px 20px;
+  margin: 6px;
+  background: #d94f70;
+  color: white;
+  font-size: 15px;
+  font-weight: bold;
+}
+
+button:hover {
+  background: #bd3559;
+}
+
+.secondary {
+  background: #e9d3ca;
+  color: #633b45;
+}
+
+input {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #d8b5ae;
+  border-radius: 8px;
+  font-size: 17px;
+  text-align: center;
+}
+
+.keypad {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  max-width: 260px;
+  margin: 20px auto;
+}
+
+.keypad button {
+  background: #f3dce1;
+  color: #853c51;
+  font-size: 20px;
+}
+
+.clue {
+  background: #fff0f0;
+  padding: 15px;
+  border-radius: 10px;
+  margin: 15px 0;
+}
+
+.feedback {
+  color: #bd405d;
+  min-height: 25px;
+  font-weight: bold;
+}
+
+.big {
+  font-size: 27px;
+  color: #d83e65;
+  font-weight: bold;
+  line-height: 1.4;
+}
+
+body {
+    background: 
+        radial-gradient(circle at 20% 20%, #f9e5d9, transparent 40%),
+        linear-gradient(135deg,#ead0c5, #f8e9df);
+}
+
+.container {
+    background: #fff8ed;
+    box-shadow: 0 0 35px rgba(100,40,40,0.12);
+}
+
+.card {
+    border: 2px solid #d8b49b;
+    box-shadow: 0 8px 20px rgba(120,60,50,0.12);
+    animation: appear 0.7s ease;
+}
+
+.emoji {
+    animation: float 2s ease-in-out infinite;
+}
+
+button {
+    transition: all 0.25s ease;
+}
+
+button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 15px rgba(190,50,80,0.2);
+}
+
+input:focus {
+    outline: 2px solid #d94f70;
+    border-color: #d94f70;
+}
+
+.big {
+    animation: appear 1s ease;
+}
+
+@keyframes float {
+    0%,100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-9px);
+    }
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- HALAMAN AWAL -->
+<section id="home" class="card">
+
+  <div class="emoji">🎁</div>
+
+  <h1>Untuk Kamu</h1>
+
+  <p>
+    Ada sebuah hadiah kecil yang menunggumu.
+    Namun, kamu harus memecahkan beberapa teka-teki
+    untuk membukanya.
+  </p>
+
+  <button onclick="openPage('lock')">
+    Mulai ❤️
+  </button>
+
+  <p>From: Kamu</p>
+
+</section>
+
+
+<!-- HALAMAN KODE -->
+<section id="lock" class="card hidden">
+
+  <div class="emoji">🔐</div>
+
+  <h2>Kotak Rahasia</h2>
+
+  <p>Pecahkan teka-teki untuk menemukan kode pembuka.</p>
+
+  <div class="clue">
+    Berapa jumlah huruf dari kata CINTA
+    ditambah jumlah huruf dari kata KAMU?
+    <br><br>
+    Masukkan hasilnya dalam 4 digit.
+  </div>
+
+  <input id="pin" maxlength="4"
+  placeholder="Masukkan kode" readonly>
+
+  <div class="keypad">
+    <button onclick="number(1)">1</button>
+    <button onclick="number(2)">2</button>
+    <button onclick="number(3)">3</button>
+    <button onclick="number(4)">4</button>
+    <button onclick="number(5)">5</button>
+    <button onclick="number(6)">6</button>
+    <button onclick="number(7)">7</button>
+    <button onclick="number(8)">8</button>
+    <button onclick="number(9)">9</button>
+    <button onclick="erase()">⌫</button>
+    <button onclick="number(0)">0</button>
+    <button onclick="checkPin()">✓</button>
+  </div>
+
+  <div class="feedback" id="pinMessage"></div>
+
+</section>
+
+
+<!-- HALAMAN TEKA-TEKI -->
+<section id="puzzle" class="card hidden">
+
+  <div class="emoji">🧩</div>
+
+  <h2 id="puzzleTitle">Teka-teki 1</h2>
+
+  <div class="clue" id="question"></div>
+
+  <input id="answer" placeholder="Tulis jawabanmu">
+
+  <button onclick="checkAnswer()">Jawab</button>
+
+  <div class="feedback" id="answerMessage"></div>
+
+</section>
+
+
+<!-- HALAMAN AKHIR -->
+<section id="ending" class="card hidden">
+
+  <div class="emoji">💝</div>
+
+  <h1>Selamat!</h1>
+
+  <p>
+    Kamu berhasil menyelesaikan semua teka-teki.
+    Sekarang ada satu pertanyaan terakhir.
+  </p>
+
+  <div class="big">
+    Will You Be My Girlfriend? ❤️
+  </div>
+
+  <button onclick="respond(true)">
+    YES ❤️
+  </button>
+
+  <button class="secondary" onclick="respond(false)">
+    Maybe Later
+  </button>
+
+  <div class="feedback" id="finalMessage"></div>
+
+  <p>With love, Kamu ❤️</p>
+
+</section>
+
+</div>
+
+<script>
+
+function openPage(id) {
+  document.querySelectorAll('.card').forEach(page => {
+    page.classList.add('hidden');
+  });
+
+  document.getElementById(id).classList.remove('hidden');
+}
+
+function number(n) {
+  const pin = document.getElementById('pin');
+
+  if (pin.value.length < 4) {
+    pin.value += n;
+  }
+}
+
+function erase() {
+  const pin = document.getElementById('pin');
+  pin.value = pin.value.slice(0, -1);
+}
+
+function checkPin() {
+  const pin = document.getElementById('pin').value;
+
+  if (pin === '0009') {
+    openPage('puzzle');
+    showPuzzle();
+  } else {
+    document.getElementById('pinMessage').textContent =
+      'Kode salah. Coba hitung kembali!';
+    document.getElementById('pin').value = '';
+  }
+}
+
+const puzzles = [
+  {
+    title: 'Teka-teki 1',
+    question: 'Aku selalu ada ketika seseorang tersenyum. Apakah aku?',
+    answer: 'SENYUM'
+  },
+  {
+    title: 'Teka-teki 2',
+    question: 'Aku adalah tempat perasaan dan kasih sayang. Apakah aku?',
+    answer: 'HATI'
+  },
+  {
+    title: 'Teka-teki 3',
+    question: 'Aku adalah perasaan istimewa kepada seseorang. Apakah aku?',
+    answer: 'SAYANG'
+  }
+];
+
+let current = 0;
+
+function showPuzzle() {
+  document.getElementById('puzzleTitle').textContent =
+    puzzles[current].title;
+
+  document.getElementById('question').textContent =
+    puzzles[current].question;
+
+  document.getElementById('answer').value = '';
+  document.getElementById('answerMessage').textContent = '';
+}
+
+function checkAnswer() {
+  const value = document.getElementById('answer')
+    .value.trim().toUpperCase();
+
+  if (value === puzzles[current].answer) {
+
+    current++;
+
+    if (current < puzzles.length) {
+      showPuzzle();
+      document.getElementById('answerMessage').textContent =
+        'Benar! Lanjut ke teka-teki berikutnya ❤️';
+    } else {
+      openPage('ending');
+    }
+
+  } else {
+    document.getElementById('answerMessage').textContent =
+      'Belum tepat. Coba lagi ya!';
+  }
+}
+
+function respond(yes) {
+  const message = document.getElementById('finalMessage');
+
+  if (yes) {
+    message.textContent =
+      'Yay! ❤️ Terima kasih sudah menjawab!';
+  } else {
+    message.textContent =
+      'Tidak apa-apa. Terima kasih sudah jujur. ❤️';
+  }
+}
+
+</script>
+
+</body>
+</html>
