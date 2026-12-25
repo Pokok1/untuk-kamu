@@ -7,6 +7,94 @@
 <title>Untuk Kamu ❤️</title>
 
 <style>
+
+.floating-hearts {
+  font-size: 25px;
+  letter-spacing: 8px;
+  margin: 15px 0;
+  animation: floatingHearts 2s ease-in-out infinite;
+}
+
+.petal {
+  position: fixed;
+  top: -30px;
+  font-size: 20px;
+  pointer-events: none;
+  z-index: 9999;
+  animation: fallingPetal 6s linear forwards;
+}
+
+@keyframes fallingPetal {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+.sparkle {
+  position: fixed;
+  pointer-events: none;
+  z-index: 9998;
+  font-size: 18px;
+  animation: sparkleEffect 2s ease-out forwards;
+}
+
+@keyframes sparkleEffect {
+  0% {
+    opacity: 0;
+    transform: scale(0.3) rotate(0deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.3) rotate(180deg);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.2) rotate(360deg);
+  }
+}
+
+.proposal-text {
+  animation: proposalReveal 2s ease forwards;
+}
+
+@keyframes proposalReveal {
+  0% {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.proposal-typing {
+  display: inline;
+  font-size: clamp(16px, 5vw, 27px);
+  border-right: 2px solid #d83e65;
+  animation: cursorBlink 0.7s infinite;
+}
+
+@keyframes cursorBlink {
+  50% {
+    border-color: transparent;
+  }
+}
+
+@keyframes floatingHearts {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
 * {
   box-sizing: border-box;
 }
@@ -183,6 +271,209 @@ input:focus {
         transform: translateY(0);
     }
 }
+
+@keyframes pageTransition {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+#ending:not(.hidden) {
+  animation: pageTransition 0.8s ease;
+}
+
+/* MINI TTS */
+.crossword-grid {
+  display: grid;
+  grid-template-columns: repeat(9, 1fr);
+  gap: 6px;
+  width: 100%;
+  max-width: 390px;
+  margin: 20px auto;
+  padding: 5px;
+}
+
+.crossword-cell {
+  aspect-ratio: 1;
+  background: white;
+  border: 1px solid #bd405d;
+  border-radius: 3px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: bold;
+  color: #bd405d;
+}
+
+.crossword-cell.block {
+  background: #51343b;
+  border-color: #51343b;
+}
+
+.crossword-cell small {
+  position: absolute;
+  top: 1px;
+  left: 2px;
+  font-size: 7px;
+}
+
+.word-bank {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin: 15px 0;
+}
+
+.word-chip {
+  background: #f3dce1;
+  color: #853c51;
+  border: 1px solid #d8b5ae;
+  border-radius: 8px;
+  padding: 12px;
+  font-weight: bold;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+.word-chip:active {
+  opacity: 0.6;
+}
+
+.drop-zone {
+  background: #fff0f0;
+  border: 2px dashed #d94f70;
+  border-radius: 8px;
+  padding: 12px;
+  margin-top: 10px;
+  color: #853c51;
+  font-weight: bold;
+  min-height: 42px;
+}
+
+.drag-ghost {
+  position: fixed;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0.85;
+  transform: translate(-50%, -50%);
+}
+
+/* TTS INTERAKTIF */
+
+.crossword-grid {
+  display: grid;
+  grid-template-columns: repeat(9, 1fr);
+  gap: 10px !important;
+  width: 100%;
+  max-width: 390px;
+  margin: 20px auto;
+  padding: 5px;
+}
+
+.cross-cell {
+  aspect-ratio: 1;
+  background: white;
+  border: 1px solid #bd405d;
+  border-radius: 3px;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 15px;
+  font-weight: bold;
+  color: #853c51;
+  cursor: pointer;
+  padding: 0;
+  margin: 0;
+}
+
+.cross-cell.block {
+  background: #51343b;
+  border: none;
+  cursor: default;
+}
+
+.cross-cell.selected {
+  background: #f7cbd5;
+  border: 2px solid #bd405d;
+}
+
+.cross-cell.done {
+  background: #f5dce2;
+  border: 2px solid #d94f70;
+  animation: correctAnswer 0.45s ease;
+}
+
+@keyframes correctAnswer {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.15);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.cross-cell small {
+  position: absolute;
+  top: 1px;
+  left: 2px;
+  font-size: 8px;
+  line-height: 1;
+}
+
+.cross-answer {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin: 15px 0;
+}
+
+.cross-letter {
+  width: 35px;
+  height: 40px;
+  border: 1px solid #bd405d;
+  border-radius: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  background: white;
+}
+
+.letter-bank {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+  margin: 15px 0;
+}
+
+.letter-bank button {
+  margin: 0;
+  padding: 10px 0;
+  background: #f3dce1;
+  color: #853c51;
+}
+
+.cross-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 5px;
+}
+
 </style>
 </head>
 
@@ -221,13 +512,6 @@ input:focus {
 
   <p>Pecahkan teka-teki untuk menemukan kode pembuka.</p>
 
-  <div class="clue">
-    Berapa jumlah huruf dari kata CINTA
-    ditambah jumlah huruf dari kata KAMU?
-    <br><br>
-    Masukkan hasilnya dalam 4 digit.
-  </div>
-
   <input id="pin" maxlength="4"
   placeholder="Masukkan kode" readonly>
 
@@ -251,26 +535,46 @@ input:focus {
 </section>
 
 
-<!-- HALAMAN TEKA-TEKI -->
+<!-- MINI TTS -->
 <section id="puzzle" class="card hidden">
 
   <div class="emoji">🧩</div>
 
-  <h2 id="puzzleTitle">Teka-teki 1</h2>
+  <h2>Mini Teka-Teki Silang ❤️</h2>
 
-  <div class="clue" id="question"></div>
+  <p>Klik nomor pada papan untuk menjawab pertanyaan.</p>
 
-  <input id="answer" placeholder="Tulis jawabanmu">
+  <div id="crosswordGrid" class="crossword-grid"></div>
 
-  <button onclick="checkAnswer()">Jawab</button>
+  <div id="crossQuestion" class="clue">
+    Pilih salah satu nomor pada papan TTS.
+  </div>
 
-  <div class="feedback" id="answerMessage"></div>
+  <div id="crossAnswer" class="cross-answer"></div>
+
+  <h3>Pilih Huruf</h3>
+
+  <div id="letterBank" class="letter-bank"></div>
+
+  <div class="cross-actions">
+    <button onclick="removeCrossLetter()" class="secondary">
+      Hapus
+    </button>
+
+    <button onclick="checkCrossAnswer()">
+      Periksa Jawaban ❤️
+    </button>
+  </div>
+
+  <div class="feedback" id="crossMessage"></div>
+
+  <p id="crossProgress">0 dari 8 pertanyaan selesai</p>
 
 </section>
 
-
 <!-- HALAMAN AKHIR -->
 <section id="ending" class="card hidden">
+    <div class="floating-hearts">❤️ 💗 💕 💖 💘</div>
 
   <div class="emoji">💝</div>
 
@@ -282,16 +586,16 @@ input:focus {
   </p>
 
   <div class="big">
-    Will You Be My Girlfriend? ❤️
-  </div>
+  <span id="proposalTyping" class="proposal-typing"></span>
+</div>
 
-  <button onclick="respond(true)">
-    YES ❤️
-  </button>
+  <button id="yesButton" onclick="respond(true)">
+  YES ❤️
+</button>
 
-  <button class="secondary" onclick="respond(false)">
-    Maybe Later
-  </button>
+<button id="maybeButton" class="secondary" onclick="respond(false)">
+  Maybe Later
+</button>
 
   <div class="feedback" id="finalMessage"></div>
 
@@ -309,6 +613,10 @@ function openPage(id) {
   });
 
   document.getElementById(id).classList.remove('hidden');
+
+  if (id === "ending") {
+    setTimeout(startTyping, 300);
+  }
 }
 
 function number(n) {
@@ -327,9 +635,8 @@ function erase() {
 function checkPin() {
   const pin = document.getElementById('pin').value;
 
-  if (pin === '0009') {
+  if (pin === '1234') {
     openPage('puzzle');
-    showPuzzle();
   } else {
     document.getElementById('pinMessage').textContent =
       'Kode salah. Coba hitung kembali!';
@@ -337,68 +644,469 @@ function checkPin() {
   }
 }
 
-const puzzles = [
+
+const crosswordEntries = [
   {
-    title: 'Teka-teki 1',
-    question: 'Aku selalu ada ketika seseorang tersenyum. Apakah aku?',
-    answer: 'SENYUM'
+    number: 1,
+    answer: "BAHAGIA",
+    direction: "V",
+    row: 1,
+    col: 3,
+    question: "Perasaan sangat senang (7 huruf)."
   },
   {
-    title: 'Teka-teki 2',
-    question: 'Aku adalah tempat perasaan dan kasih sayang. Apakah aku?',
-    answer: 'HATI'
+    number: 2,
+    answer: "ROMANTIS",
+    direction: "H",
+    row: 4,
+    col: 0,
+    question: "Suasana penuh kasih dan manis (8 huruf)."
   },
   {
-    title: 'Teka-teki 3',
-    question: 'Aku adalah perasaan istimewa kepada seseorang. Apakah aku?',
-    answer: 'SAYANG'
+    number: 3,
+    answer: "HATI",
+    direction: "H",
+    row: 2,
+    col: 2,
+    question: "Organ yang sering menjadi simbol perasaan (4 huruf)."
+  },
+  {
+    number: 4,
+    answer: "SAYANG",
+    direction: "H",
+    row: 7,
+    col: 0,
+    question: "Ungkapan untuk orang yang disayangi (6 huruf)."
+  },
+  {
+    number: 5,
+    answer: "KASIH",
+    direction: "H",
+    row: 6,
+    col: 0,
+    question: "Sinonim dari rasa cinta (5 huruf)."
+  },
+  {
+    number: 6,
+    answer: "CINTA",
+    direction: "V",
+    row: 3,
+    col: 6,
+    question: "Perasaan suka dan kasih kepada seseorang (5 huruf)."
+  },
+  {
+    number: 7,
+    answer: "RINDU",
+    direction: "H",
+    row: 5,
+    col: 4,
+    question: "Perasaan ingin bertemu seseorang (5 huruf)."
+  },
+  {
+    number: 8,
+    answer: "SENYUM",
+    direction: "V",
+    row: 1,
+    col: 8,
+    question: "Ekspresi wajah saat bahagia (6 huruf)."
   }
 ];
 
-let current = 0;
+let activeCrossword = null;
 
-function showPuzzle() {
-  document.getElementById('puzzleTitle').textContent =
-    puzzles[current].title;
+let crosswordAnswers = crosswordEntries.map(
+  entry => Array(entry.answer.length).fill("")
+);
 
-  document.getElementById('question').textContent =
-    puzzles[current].question;
+let completedCrossword = Array(8).fill(false);
 
-  document.getElementById('answer').value = '';
-  document.getElementById('answerMessage').textContent = '';
+function getCellPositions(entry) {
+  return Array.from(entry.answer, (letter, i) => ({
+    row: entry.row + (entry.direction === "V" ? i : 0),
+    col: entry.col + (entry.direction === "H" ? i : 0),
+    letter
+  }));
 }
 
-function checkAnswer() {
-  const value = document.getElementById('answer')
-    .value.trim().toUpperCase();
+function getCrosswordMap() {
+  const map = {};
 
-  if (value === puzzles[current].answer) {
+  crosswordEntries.forEach((entry, index) => {
+    getCellPositions(entry).forEach((cell, i) => {
+      const key = `${cell.row}-${cell.col}`;
 
-    current++;
+      if (!map[key]) {
+        map[key] = {
+          number: null,
+          entries: []
+        };
+      }
 
-    if (current < puzzles.length) {
-      showPuzzle();
-      document.getElementById('answerMessage').textContent =
-        'Benar! Lanjut ke teka-teki berikutnya ❤️';
-    } else {
-      openPage('ending');
+      if (i === 0) {
+        map[key].number = entry.number;
+      }
+
+      map[key].entries.push({
+        entryIndex: index,
+        letterIndex: i
+      });
+    });
+  });
+
+  return map;
+}
+
+function renderCrossword() {
+  const grid = document.getElementById("crosswordGrid");
+  const map = getCrosswordMap();
+
+  grid.innerHTML = "";
+
+  for (let row = 0; row < 9; row++) {
+    for (let col = 0; col < 9; col++) {
+      const key = `${row}-${col}`;
+      const cellData = map[key];
+      const cell = document.createElement("button");
+
+      cell.type = "button";
+
+      if (!cellData) {
+        cell.className = "cross-cell block";
+        cell.disabled = true;
+      } else {
+        cell.className = "cross-cell";
+
+        const selected = cellData.entries.some(
+          item => item.entryIndex === activeCrossword
+        );
+
+        const done = cellData.entries.every(
+          item => completedCrossword[item.entryIndex]
+        );
+
+        if (selected) cell.classList.add("selected");
+        if (done) cell.classList.add("done");
+
+        if (cellData.number !== null) {
+          const number = document.createElement("small");
+          number.textContent = cellData.number;
+          cell.appendChild(number);
+        }
+
+        const completedEntry = cellData.entries.find(
+          item => completedCrossword[item.entryIndex]
+        );
+
+        const visibleEntry = completedEntry ||
+          cellData.entries.find(item =>
+            crosswordAnswers[item.entryIndex][item.letterIndex] !== ""
+          );
+
+        if (visibleEntry) {
+          const letter = document.createElement("span");
+          letter.textContent =
+            completedEntry
+              ? crosswordEntries[completedEntry.entryIndex].answer[completedEntry.letterIndex]
+              : crosswordAnswers[visibleEntry.entryIndex][visibleEntry.letterIndex];
+
+          cell.appendChild(letter);
+        }
+
+        cell.onclick = () => {
+          if (cellData.number !== null) {
+            const index = crosswordEntries.findIndex(
+              entry => entry.number === cellData.number
+            );
+
+            if (index !== -1 && !completedCrossword[index]) {
+              selectCrossword(index);
+            }
+          } else {
+            const selectedEntry = cellData.entries.find(
+              item => !completedCrossword[item.entryIndex]
+            );
+
+            if (selectedEntry) {
+              selectCrossword(selectedEntry.entryIndex);
+            }
+          }
+        };
+      }
+
+      grid.appendChild(cell);
     }
+  }
 
+  document.getElementById("crossProgress").textContent =
+    `${completedCrossword.filter(Boolean).length} dari 8 pertanyaan selesai`;
+}
+
+function selectCrossword(index) {
+  if (completedCrossword[index]) {
+    document.getElementById("crossMessage").textContent =
+      "Jawaban ini sudah benar!";
+    return;
+  }
+
+  activeCrossword = index;
+
+  const entry = crosswordEntries[index];
+
+  document.getElementById("crossQuestion").textContent =
+    `Nomor ${entry.number} — ${
+      entry.direction === "H" ? "Mendatar" : "Menurun"
+    }: ${entry.question}`;
+
+  renderCrossAnswer();
+  renderCrossword();
+
+  document.getElementById("crossMessage").textContent =
+    "Pilih huruf untuk mengisi jawaban.";
+}
+
+function getFixedCrossLetters(index) {
+  const entry = crosswordEntries[index];
+  const fixed = Array(entry.answer.length).fill("");
+
+  getCellPositions(entry).forEach((cell, i) => {
+    crosswordEntries.forEach((other, otherIndex) => {
+      if (otherIndex === index || !completedCrossword[otherIndex]) {
+        return;
+      }
+
+      getCellPositions(other).forEach((otherCell, j) => {
+        if (
+          cell.row === otherCell.row &&
+          cell.col === otherCell.col
+        ) {
+          fixed[i] = other.answer[j];
+        }
+      });
+    });
+  });
+
+  return fixed;
+}
+
+function renderCrossAnswer() {
+  const container = document.getElementById("crossAnswer");
+  container.innerHTML = "";
+
+  if (activeCrossword === null) return;
+
+  const answer = crosswordAnswers[activeCrossword];
+  const fixed = getFixedCrossLetters(activeCrossword);
+
+  answer.forEach((letter, i) => {
+    const box = document.createElement("div");
+    box.className = "cross-letter";
+    box.textContent = fixed[i] || letter;
+    container.appendChild(box);
+  });
+}
+
+function renderLetterBank() {
+  const bank = document.getElementById("letterBank");
+  bank.innerHTML = "";
+
+  "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("").forEach(letter => {
+    const button = document.createElement("button");
+
+    button.type = "button";
+    button.textContent = letter;
+    button.onclick = () => addCrossLetter(letter);
+
+    bank.appendChild(button);
+  });
+}
+
+function addCrossLetter(letter) {
+  if (activeCrossword === null) return;
+
+  const index = activeCrossword;
+  const answer = crosswordAnswers[index];
+  const fixed = getFixedCrossLetters(index);
+
+  const position = answer.findIndex(
+    (value, i) => value === "" && fixed[i] === ""
+  );
+
+  if (position === -1) {
+    document.getElementById("crossMessage").textContent =
+      "Semua kotak sudah terisi. Periksa jawabanmu!";
+    return;
+  }
+
+  answer[position] = letter;
+
+  renderCrossAnswer();
+  renderCrossword();
+}
+
+function removeCrossLetter() {
+  if (activeCrossword === null) return;
+
+  const answer = crosswordAnswers[activeCrossword];
+  const fixed = getFixedCrossLetters(activeCrossword);
+
+  for (let i = answer.length - 1; i >= 0; i--) {
+    if (fixed[i] === "" && answer[i] !== "") {
+      answer[i] = "";
+      break;
+    }
+  }
+
+  renderCrossAnswer();
+  renderCrossword();
+
+  document.getElementById("crossMessage").textContent =
+    "Huruf terakhir dihapus.";
+}
+
+function checkCrossAnswer() {
+  if (activeCrossword === null) {
+    document.getElementById("crossMessage").textContent =
+      "Pilih nomor pertanyaan terlebih dahulu.";
+    return;
+  }
+
+  const index = activeCrossword;
+  const entry = crosswordEntries[index];
+  const answer = crosswordAnswers[index];
+  const fixed = getFixedCrossLetters(index);
+
+  const complete = answer.every(
+    (letter, i) => fixed[i] !== "" || letter !== ""
+  );
+
+  if (!complete) {
+    document.getElementById("crossMessage").textContent =
+      "Lengkapi semua kotak terlebih dahulu!";
+    return;
+  }
+
+  const completedAnswer = answer.map(
+    (letter, i) => fixed[i] || letter
+  ).join("");
+
+  if (completedAnswer === entry.answer) {
+    completedCrossword[index] = true;
+
+    document.getElementById("crossMessage").textContent =
+      "Benar! Jawaban kamu tepat ❤️";
+
+      document.getElementById("crossMessage").style.color = "#d94f70";
+
+    activeCrossword = null;
+
+    renderCrossword();
+    document.getElementById("crossAnswer").innerHTML = "";
+
+    document.getElementById("crossQuestion").textContent =
+      "Pilih nomor berikutnya pada papan TTS.";
+
+    if (completedCrossword.every(Boolean)) {
+      document.getElementById("crossMessage").textContent =
+        "Hebat! Semua 8 pertanyaan berhasil diselesaikan! ❤️";
+
+      setTimeout(() => openPage("ending"), 1800);
+    }
   } else {
-    document.getElementById('answerMessage').textContent =
-      'Belum tepat. Coba lagi ya!';
+    document.getElementById("crossMessage").textContent =
+      "Jawaban belum tepat. Coba lagi ya!";
   }
 }
 
+renderLetterBank();
+renderCrossword();
+
+function createPetal() {
+  const petal = document.createElement('div');
+  petal.className = 'petal';
+  petal.textContent = '🌸';
+
+  petal.style.left = Math.random() * 100 + 'vw';
+  petal.style.animationDuration = (4 + Math.random() * 4) + 's';
+
+  document.body.appendChild(petal);
+
+  setTimeout(() => {
+    petal.remove();
+  }, 8000);
+}
+
+setInterval(() => {
+  if (!document.getElementById('ending').classList.contains('hidden')) {
+    createPetal();
+  }
+}, 500);
+
+setInterval(() => {
+  if (!document.getElementById('ending').classList.contains('hidden')) {
+    createSparkle();
+  }
+}, 700);
+
+function createSparkle() {
+  const sparkle = document.createElement('div');
+  sparkle.className = 'sparkle';
+  sparkle.textContent = '✨';
+
+  sparkle.style.left = Math.random() * 100 + 'vw';
+  sparkle.style.top = Math.random() * 100 + 'vh';
+
+  document.body.appendChild(sparkle);
+
+  setTimeout(() => {
+    sparkle.remove();
+  }, 2000);
+}
+
+function startTyping() {
+  const text = "Will You Be My Girlfriend? ❤️";
+  const element = document.getElementById("proposalTyping");
+
+  element.textContent = "";
+  let i = 0;
+
+  function type() {
+    if (i < text.length) {
+      element.textContent += text.charAt(i);
+      i++;
+      setTimeout(type, 100);
+    }
+  }
+
+  type();
+}
+
+let yesScale = 1;
+let maybeScale = 1;
+
 function respond(yes) {
   const message = document.getElementById('finalMessage');
+  const yesButton = document.getElementById('yesButton');
+  const maybeButton = document.getElementById('maybeButton');
 
   if (yes) {
+    yesScale = 1;
+    maybeScale = 1;
+
+    yesButton.style.transform = 'scale(1)';
+    maybeButton.style.transform = 'scale(1)';
+
     message.textContent =
       'Yay! ❤️ Terima kasih sudah menjawab!';
+
   } else {
-    message.textContent =
-      'Tidak apa-apa. Terima kasih sudah jujur. ❤️';
+    yesScale += 0.2;
+    maybeScale -= 0.15;
+
+    yesButton.style.transform = `scale(${yesScale})`;
+    maybeButton.style.transform =
+      `scale(${Math.max(maybeScale, 0.3)})`;
+
+    message.textContent = 'Yakin tidak mau? ❤️';
   }
 }
 
